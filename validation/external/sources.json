@@ -1,0 +1,19 @@
+{
+ "mahimahi_cellular_traces": {
+  "description": "Packet-delivery-opportunity traces of commercial US cellular networks (uplink and downlink), recorded with the Saturator tool and distributed with the Mahimahi network emulator.",
+  "base_url": "https://raw.githubusercontent.com/ravinet/mahimahi/master/traces/",
+  "networks": ["ATT-LTE-driving", "ATT-LTE-driving-2016", "TMobile-LTE-driving", "TMobile-LTE-short",
+               "TMobile-UMTS-driving", "Verizon-EVDO-driving", "Verizon-LTE-driving", "Verizon-LTE-short"],
+  "suffixes": [".up", ".down"],
+  "format": "One integer per line: time in ms of a delivery opportunity for 1500 bytes. Byte-level accounting: several small packets can share one opportunity; unused opportunities are wasted; the trace wraps around at its end (mm-link(1) manual).",
+  "citations": [
+   "K. Winstein, A. Sivaraman, and H. Balakrishnan, \"Stochastic forecasts achieve high throughput and low delay over cellular networks,\" in Proc. USENIX NSDI, 2013.",
+   "R. Netravali, A. Sivaraman, S. Das, A. Goyal, K. Winstein, J. Mickens, and H. Balakrishnan, \"Mahimahi: Accurate record-and-replay for HTTP,\" in Proc. USENIX ATC, 2015."
+  ],
+  "licence": "Distributed in the Mahimahi repository (GPL-3.0, see its COPYING file). Downloaded at run time, not redistributed with this folder."
+ },
+ "analytical_references": {
+  "aoi_mm1_fcfs": "S. Kaul, R. Yates, and M. Gruteser, \"Real-time status: How often should one update?\" in Proc. IEEE INFOCOM, 2012. Closed form for M/M/1 FCFS average AoI and its optimum utilisation (about 0.53).",
+  "aoi_survey": "R. D. Yates et al., \"Age of information: An introduction and survey,\" IEEE JSAC, vol. 39, no. 5, 2021."
+ }
+}

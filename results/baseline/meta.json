@@ -50,11 +50,11 @@
  },
  "versions": {
   "ns3": "ns-3.48",
-  "ns3_binary": "/home/jjr/ns-3.48/build/scratch/ns3.48-netbots-optimized",
+  "ns3_binary": "/home/maestro/ns-3.48/build/scratch/ns3.48-netbots-optimized",
   "mujoco": "3.14.0",
   "numpy": "2.5.3",
   "matplotlib": "3.11.2",
   "python": "3.12.3",
-  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39"
+  "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39"
  }
 }

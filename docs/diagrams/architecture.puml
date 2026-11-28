@@ -1,0 +1,42 @@
+@startuml architecture
+!pragma layout smetana
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundCorner 6
+skinparam ArrowColor #444444
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #444444
+}
+skinparam file {
+  BackgroundColor #F4F4F4
+  BorderColor #888888
+}
+
+rectangle "Experiment config\nexperiments/configs/*.json" as cfg
+
+rectangle "ns-3 scenario (network/netbots.cc)\nUDP broadcast at 10 Hz\ndelay, jitter, loss, background load" as ns3 #EAF2FB
+
+rectangle "Co-simulation (integration/cosim.py)" as cosim {
+  rectangle "Message queue\nreleases at arrival time" as mq
+  rectangle "Receiver per robot\ndrops duplicates and stale updates" as rx
+  rectangle "MuJoCo warehouse (simulation/robots.py)\nplatoon controller acts on beliefs" as mj #EEF6EC
+}
+
+file "Run logs\ntrace.csv, deliveries.csv, robots.csv" as logs
+rectangle "Analysis (analysis/)\nPDR, latency, AoI, gap error" as ana
+rectangle "Replay\nto_mcap.py, Lichtblick" as viz
+file "Results\nsummary.csv, figures" as res
+
+cfg --> ns3 : impairments, seed
+cfg --> cosim : mode, policy, N
+ns3 --> mq : arrival time\nper packet
+mj -up-> ns3 : state updates\n(coupled mode)
+mq -> rx
+rx -> mj : beliefs
+cosim --> logs
+logs --> ana
+logs --> viz
+ana --> res
+@enduml

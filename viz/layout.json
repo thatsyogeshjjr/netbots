@@ -1,0 +1,71 @@
+{
+  "configById": {
+    "3D!netbots": {
+      "lichtblickPanelTitle": "Platoon (ghosts: same run on an ideal network)",
+      "cameraState": {
+        "distance": 6,
+        "perspective": true,
+        "phi": 12,
+        "thetaOffset": 0,
+        "targetOffset": [0, 0, 0],
+        "target": [0, 0, 0],
+        "targetOrientation": [0, 0, 0, 1],
+        "fovy": 45,
+        "near": 0.5,
+        "far": 5000
+      },
+      "followMode": "follow-position",
+      "followTf": "r1",
+      "scene": { "enableStats": false, "transforms": { "showLabel": false, "axisScale": 0.0, "lineWidth": 0 } },
+      "transforms": {},
+      "topics": {
+        "/scene/static": { "visible": true },
+        "/scene/dynamic": { "visible": true }
+      },
+      "layers": {},
+      "publish": { "type": "point" },
+      "imageMode": {}
+    },
+    "Plot!gap": {
+      "lichtblickPanelTitle": "Gap error [m]",
+      "paths": [
+        { "value": "/robot/1/metrics.gap_err", "enabled": true, "timestampMethod": "receiveTime", "label": "r1", "color": "#1f77b4" },
+        { "value": "/robot/2/metrics.gap_err", "enabled": true, "timestampMethod": "receiveTime", "label": "r2", "color": "#ff7f0e" }
+      ],
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "showLegend": true,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": false,
+      "isSynced": true,
+      "xAxisVal": "timestamp",
+      "followingViewWidth": 20,
+      "minYValue": 0
+    },
+    "Plot!aoi": {
+      "lichtblickPanelTitle": "Age of Information at each follower [s]",
+      "paths": [
+        { "value": "/robot/1/metrics.aoi", "enabled": true, "timestampMethod": "receiveTime", "label": "r1", "color": "#1f77b4" },
+        { "value": "/robot/2/metrics.aoi", "enabled": true, "timestampMethod": "receiveTime", "label": "r2", "color": "#ff7f0e" }
+      ],
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "showLegend": true,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": false,
+      "isSynced": true,
+      "xAxisVal": "timestamp",
+      "followingViewWidth": 20,
+      "minYValue": 0
+    }
+  },
+  "globalVariables": {},
+  "userNodes": {},
+  "playbackConfig": { "speed": 1 },
+  "layout": {
+    "first": "3D!netbots",
+    "second": { "first": "Plot!gap", "second": "Plot!aoi", "direction": "row" },
+    "direction": "column",
+    "splitPercentage": 68
+  }
+}
